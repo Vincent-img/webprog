@@ -3,6 +3,9 @@ let osszPont = 0;
 let computerPoint = 0;
 let gameOver = false;
 
+let emailek = []
+let nevek = []
+
 function letiltKepek() {
     gameOver = true;
     document.querySelectorAll(".kepek img").forEach(kep => {
@@ -86,6 +89,9 @@ function jatek(playerChoice) {
 let email = document.getElementById("email").value;
 let felhNev = document.getElementById("felhasznalonev").value;
 
+function regisztracio(){
+
+}
 
 function bejelentkezes(){
     let email = document.getElementById("email").value;
@@ -116,14 +122,7 @@ function bejelentkezes(){
 
 
 
-    console.log("@")
-    console.log(vankukac)
-    console.log(".")
-    console.log(vanpont)
-    console.log("jo a nev")
-    console.log(joahosszfelhnev)
-    console.log("jo az email")
-    console.log(joahosszemail)
+    
     
     
 }
