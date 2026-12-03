@@ -83,13 +83,52 @@ function jatek(playerChoice) {
         document.getElementById("eredmenyKiir").innerHTML = "Döntetlen...."
     }
 }
-let email = document.getElementById("email").value;
-let felhNev = document.getElementById("felhasznalonev").value;
 
 
 
+function bejelentkezes(){
+
+}
 
 function regisztracio(){
+    let email = document.getElementById("email").value;
+    let felhNev = document.getElementById("felhasznalonev").value;
 
+    const pupakok = []
+
+    let elobbkukac = false
+    let vankukac = false
+    let vanpont = false
+    let joemail = false
+    let eamilhosz = false
+    let joemailsorrend = false
+    let felhnevhossz = false
+
+    for(let i = 0; email.length > i; i++){
+        if(email[i] == "@"){
+            vankukac = true
+            elobbkukac = true
+        }
+        if(email[i] == "."){
+            vanpont= true
+            if(elobbkukac){
+                joemailsorrend = true
+            }
+        }
+        if(email.length > 6){
+            eamilhosz = true
+        }
+        if(vankukac && elobbkukac && vanpont && joemailsorrend && eamilhosz){
+            joemail = true
+            console.log(`jo az email` + eamilhosz)
+        }
+    }
+
+    
+    if(felhNev.length >= 8 && felhNev.length <= 20){
+        felhnevhossz = true
+        console.
+    }
+    
 }
 
