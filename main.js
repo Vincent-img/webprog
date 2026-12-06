@@ -2,7 +2,8 @@ let userPoint = 0;
 let osszPont = 0;
 let computerPoint = 0;
 let gameOver = false;
-let loggedin = false;
+let loggedin = localStorage.getItem("loggedin") == "igen";
+const pupakok = []
 
 
 //kép funkciok
@@ -40,6 +41,7 @@ function jatek(playerChoice) {
         kep.style.opacity = "1";
     }); 
         window.open("reg.html", "_self");
+        return;
     }
     if (gameOver) return;
     let valasztasok = ["ko", "papir", "ollo"];
@@ -94,7 +96,7 @@ function regisztracio(){
     let email = document.getElementById("email").value;
     let felhNev = document.getElementById("felhasznalonev").value;
 
-    const pupakok = []
+    
 
     let elobbkukac = false
     let vankukac = false
@@ -118,16 +120,25 @@ function regisztracio(){
         if(email.length > 6){
             eamilhosz = true
         }
-        if(vankukac && elobbkukac && vanpont && joemailsorrend && eamilhosz){
+        
+    }
+
+    if(vankukac && elobbkukac && vanpont && joemailsorrend && eamilhosz){
             joemail = true
             console.log(`jo az email` + eamilhosz)
         }
-    }
-
-    
+   
+   
     if(felhNev.length >= 8 && felhNev.length <= 20){
         felhnevhossz = true
-        console.
+        console.log(`jo a felhasznalonev` + felhnevhossz)
+    }
+
+        if(joemail && felhnevhossz){
+        pupakok.push({email: email, felhasznalonev: felhNev})
+        loggedin = true
+        localStorage.setItem("loggedin", "igen")
+        window.open("index.html", "_self");
     }
     
 }
