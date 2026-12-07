@@ -72,10 +72,10 @@ function jatek(playerChoice) {
         userPoint++;
         osszPont++; 
         if(userPoint >= 10){
-            document.getElementById("vegeredmeny").innerHTML = "Sikeresen legyőzted a gépet"
+            document.getElementById("vegeredmeny").innerHTML = `${felhNev} sikeresen legyőzted a gépet`
             letiltKepek();
         }
-        document.getElementById("eredmenyKiir").innerHTML = "Te nyertél!"
+        document.getElementById("eredmenyKiir").innerHTML = `${felhNev} nyertél`
         document.getElementById("tePontod").innerHTML = userPoint;
     }
     else {
@@ -105,7 +105,6 @@ function bejelentkezes(){
         return;
     }
 
-    // minden ok
     loggedin = true;
     localStorage.setItem("loggedin", "igen");
     window.open("index.html", "_self");
@@ -198,8 +197,10 @@ function regisztracio(){
         hiba.innerHTML = "Ezzel az e-mail címmel már regisztráltak.";
         return;
     }
+    
 
-    // minden jó: mentés, belépés
+    
+    
     localStorage.setItem("felh_" + email, felhNev);
     loggedin = true
     console.log("sikeres regisztracio");
@@ -209,4 +210,5 @@ function regisztracio(){
 
 function kijelentkezes(){
     localStorage.removeItem("loggedin")
+    loggedin = false
 }

@@ -40,6 +40,10 @@ img {
     margin-bottom: 10px;
    
 }
+#gomb2{
+    border-radius: 15px;
+    size: 20px;
+}
 #reg{
     margin: 20px;
     background-color: white;
