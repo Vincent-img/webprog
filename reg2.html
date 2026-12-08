@@ -6,24 +6,25 @@
     <title>Kő - Papír - Olló</title>
     <link rel="stylesheet" href="main.css">
 </head>
-<body>
-    <div class="kontener">
+<body class="auth-page">
+    <main class="kontener auth-card">
         <h1>Regisztráció</h1>
         <div class="egeszlogin">
-            <div id="login">
-            <p>email</p><input type="email" name="" id="email"></input>
+            <div class="login-field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" autocomplete="email">
+            </div>
+            <div class="login-field">
+                <label for="felhasznalonev">Felhasználónév</label>
+                <input type="text" id="felhasznalonev" autocomplete="username">
+            </div>
         </div>
-        <div id="login">
-            <p>felhasználónév</p><input type="text" name="" id="felhasznalonev">
+        <p id="hiba" class="hiba" role="alert"></p>
+        <div class="auth-actions">
+            <button id="gomb" type="button" onclick="regisztracio()">Regisztráció</button>
+            <a href="reg.html" id="reg">Bejelentkezés</a>
         </div>
-        
-        
-        </div>
-        <h1 id="hiba"></h1>
-        <button id="gomb" onclick="regisztracio()">Regisztráció</button>
-        <a href="reg.html" id="reg">Bejelentkezés</a>
-
-    </div>
+    </main>
     
     <script src="main.js"></script>
 </body>

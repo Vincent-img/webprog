@@ -1,12 +1,39 @@
-let userPoint = 0;
-let osszPont = 0;
-let computerPoint = 0;
-let gameOver = false;
-let loggedin = localStorage.getItem("loggedin") == "igen";
+let felhasznalok =[
+    {
+        nev: "superadmin",
+        email: "superadmin@admin.hu",
+        nyeresszam: 0
+    }
+    let aktualFelhasznalo = null;
+    let loggedin = false;
+    let userPoint = 0;
+    osszPont = 0;
+    let computerPoint = 0;
+    let gameOver = false;
+]
 
 
+function uzenetKiir(szoveg, hibaE = true) {
+    const hibaElem = document.getElementById("hiba");
+    if (hibaElem) {
+        hibaElem.textContent = szoveg;
+        hibaElem.style.color = hibaE ? "red" : "#12a62a";
+    } else {
+        alert(szoveg);
+    }
+}
 
+function nevEllenorzes(nev) {
+    const tisztitott = nev.trim();
+    const minta = /^[a-zA-ZáéíóöőúüűÁÉÍÓÖŐÚÜŰ]{8,20}$/;
+    return minta.test(tisztitott);
+}
 
+function emailEllenorzes(email) {
+    const tisztitott = email.trim();
+    const minta = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    return minta.test(tisztitott);
+}
 
 //kepek tiltása
 function letiltKepek() {
@@ -32,7 +59,8 @@ function engedKepek() {
         kep.style.borderWidth = "0px";
     });
 }
-let felhnev = document.getElementById("felhasznalonev").value;
+const felhasznalonevMezo = document.getElementById("felhasznalonev");
+let felhnev = felhasznalonevMezo ? felhasznalonevMezo.value : "";
 // Játek rész 
 function jatek(playerChoice) {
 
@@ -111,90 +139,37 @@ function bejelentkezes(){
         hiba.innerHTML = "Hibás felhasználónév ehhez az e-mail címhez.";
         return;
     }
-    if(pupakok)
-
     loggedin = true;
     localStorage.setItem("loggedin", "igen");
     window.open("index.html", "_self");
 }
-let pupakok = [];
 function regisztracio(){
-   
+    let email = document.getElementById("email").value.trim();
+    let felhNev = document.getElementById("felhasznalonev").value.trim();
+    let hiba = document.getElementById("hiba");
     hiba.innerHTML = "";
-    const abc = ["a","á","b","c","d",
-                "e","é","f","g","h",
-                "i","í","j","k","l",
-                "m","n","o","ó","ö",
-                "ő","p","q","r","s",
-                "t","u","ú","ü","ű",
-                "v","w","x","y","z",]
-    let jokarakterek = false
-    let elobbkukac = false
-    let vankukac = false
-    let vanpont = false
-    let joemail = false
-    let eamilhosz = false
-    let joemailsorrend = false
-    let felhnevhossz = false
 
-    for(let i = 0; felhNev.length > i; i++){
-        if(abc.includes(felhNev[i])){
-            jokarakterek = true
-            console.log("jo karakter")
-        }
+    if(email == "" || felhNev == ""){
+        hiba.innerHTML = "Töltsd ki mindkét mezőt!";
+        return;
     }
-    for(let i = 0; email.length > i; i++){
-        if(email[i] == "@"){
-            vankukac = true
-            console.log("van kukac: " + vankukac)
-            elobbkukac = true
-            console.log("elobb van a kukac: " + elobbkukac)
-        }
-        if(email[i] == "."){
-            vanpont= true
-            console.log("van pont: " + vanpont)
-            if(elobbkukac){
-                joemailsorrend = true
-                console.log("jo a sorrend: " + joemailsorrend)
-            }
-        }
-        if(email.length > 6){
-            eamilhosz = true
-        }
-        
-    }
-
-    if(vankukac && elobbkukac && vanpont && joemailsorrend && eamilhosz){
-        joemail = true
-        console.log("jo az email")
-    }
-    if(felhNev.length >= 8 && felhNev.length <= 20){
-        felhnevhossz = true
-        console.log("jo a fehnev hosz")
-    }
-    // hibák kiírása a p tagbe, mindig a konkrét hibát
-    if(eamilhosz){
-        console.log("tul rovid az email")
+    if(email.length < 7){
         hiba.innerHTML = "Az e-mail cím túl rövid (legalább 7 karakter kell).";
         return;
     }
-    if(vankukac){
-        console.log("nincs kukac")
+    if(!email.includes("@")){
         hiba.innerHTML = "Az e-mail címből hiányzik a @ jel.";
         return;
     }
-    if(vanpont){
-        console.log("nincs pont")
+    if(!email.includes(".")){
         hiba.innerHTML = "Az e-mail címből hiányzik a pont.";
         return;
     }
-    if(joemailsorrend){
-        console.log(". elobb van mint @")
+    if(email.lastIndexOf(".") < email.indexOf("@")){
         hiba.innerHTML = "Az e-mail címben a pontnak a @ jel után kell lennie.";
         return;
     }
-    if(felhnevhossz){
-        console.log("nem jo a hosz")
+    if(felhNev.length < 8 || felhNev.length > 20){
         hiba.innerHTML = "A felhasználónév 8 és 20 karakter között legyen.";
         return;
     }
