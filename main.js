@@ -20,8 +20,6 @@ function uzenetKiir(szoveg, hibaE = true) {
     if (hibaElem) {
         hibaElem.textContent = szoveg;
         hibaElem.style.color = hibaE ? "red" : "#12a62a";
-    } else {
-        alert(szoveg);
     }
 }
 
@@ -90,17 +88,8 @@ const felhasznalonevMezo = document.getElementById("felhasznalonev");
 let felhnev = felhasznalonevMezo ? felhasznalonevMezo.value : "";
 // Játek rész 
 function jatek(playerChoice) {
-
-    if (!loggedin || !aktualFelhasznalo) {
-    uzenetKiir("A játékhoz előbb lépj be vagy regisztrálj!");
-    letiltKepek();
-    return;
-    }
-
-
-
     if (gameOver) return;
-    const felhnev = aktualFelhasznalo.nev;
+    const felhnev = aktualFelhasznalo ? aktualFelhasznalo.nev : "superadmin";
 
     let valasztasok = ["ko", "papir", "ollo"];
     let random = Math.floor(Math.random() * 3);
@@ -122,22 +111,22 @@ function jatek(playerChoice) {
     
     if ((playerChoice == "ko" && computerChoice == "papir") || (playerChoice == "papir" && computerChoice == "ollo") || (playerChoice == "ollo" && computerChoice == "ko")) {
         computerPoint++;
-        if(computerPoint >= 10){
-            aktualFelhasznalo.nyeresSzam++;
-            document.getElementById("vegeredmeny").innerHTML = `${felhnev} sikeresen legyőzted a gépet (Győzelmek: ${aktualFelhasznalo.nyeresSzam})`;
-    letiltKepek();
-        }
+        if (computerPoint >= 10) {
+            document.getElementById("vegeredmeny").innerHTML = `Sajnos elbuktál, ${felhnev}! A gép nyert.`;
+            letiltKepek();
+}   
+    }
         document.getElementById("eredmenyKiir").innerHTML = "A gép nyert. haha";
         document.getElementById("gepPontja").innerHTML = computerPoint;
     }
     else if ((playerChoice == "ko" && computerChoice == "ollo") || (playerChoice == "papir" && computerChoice == "ko") || (playerChoice == "ollo" && computerChoice == "papir")) {
         userPoint++;
         osszPont++; 
-        if(userPoint >= 10){
-            document.getElementById("vegeredmeny").innerHTML = `${aktualFelhasznalo.nev} sikeresen legyőzted a gépet`
+       if (userPoint >= 10) {
+            document.getElementById("vegeredmeny").innerHTML = `${felhnev} sikeresen legyőzted a gépet!`;
             letiltKepek();
-        }
-        document.getElementById("eredmenyKiir").innerHTML = `${aktualFelhasznalo.nev} nyertél`
+}
+        document.getElementById("eredmenyKiir").innerHTML = `${felhnev} nyertél`
         document.getElementById("tePontod").innerHTML = userPoint;
     }
     else {
@@ -183,7 +172,7 @@ function regisztracio() {
     const ujFelhasznalo = {
         nev: nev,
         email: email,
-        nyeresszam: 0
+        nyeresSzam: 0
     };
 
     felhasznalok.push(ujFelhasznalo);
@@ -221,10 +210,12 @@ function bejelentkezes() {
     loggedin = true;
     uzenetKiir(`Sikeres belépés!, ${aktualFelhasznalo.nev}!`, false);
     engedKepek();
+    window.open("index.html", "_self");
 }
 
 function kijelentkezes() {
     loggedin = false;
     aktualFelhasznalo = null;
     letiltKepek();
+    window.open("reg.html", "_self");
 }
