@@ -35,30 +35,55 @@ function emailEllenorzes(email) {
     return minta.test(tisztitott);
 }
 
-//kepek tiltása
 function letiltKepek() {
     gameOver = true;
-    document.querySelectorAll(".kepek img").forEach(kep => {
+    document.querySelectorAll(".kepek img").forEach((kep) => {
         kep.style.pointerEvents = "none";
-        kep.style.opacity = "1";
+        kep.style.opacity = loggedin ? "1" : "0.6";
     });
 }
-//kepek engedése
+
 function engedKepek() {
     userPoint = 0;
     osszPont = 0;
     computerPoint = 0;
     gameOver = false;
-    document.getElementById("tePontod").innerHTML = userPoint;
-    document.getElementById("gepPontja").innerHTML = computerPoint;
-    document.getElementById("eredmenyKiir").innerHTML = "";
-    document.getElementById("vegeredmeny").innerHTML = "";
-    document.getElementById("eredmenykep").removeAttribute("src");
-    document.querySelectorAll(".kepek img").forEach(kep => {
-        kep.style.pointerEvents = "auto";
+
+    const tePontElem = document.getElementById("tePontod");
+    const gepPontElem = document.getElementById("gepPontja");
+    const eredmenyKiirElem = document.getElementById("eredmenyKiir");
+    const vegeredmenyElem = document.getElementById("vegeredmeny");
+    const eredmenyKepElem = document.getElementById("eredmenykep");
+
+    if (tePontElem){
+        tePontElem.innerHTML = userPoint
+    } 
+    if (gepPontElem){
+        gepPontElem.innerHTML = computerPoint;
+    } 
+    if (eredmenyKiirElem){
+        eredmenyKiirElem.innerHTML = "";
+    } 
+    if (vegeredmenyElem){
+        vegeredmenyElem.innerHTML = ""
+    } 
+    if (eredmenyKepElem){
+        eredmenyKepElem.removeAttribute("src");
+
+    } 
+
+document.querySelectorAll(".kepek img").forEach((kep) => {
+        kep.style.pointerEvents = loggedin ? "auto" : "none";
+        kep.style.opacity = loggedin ? "1" : "0.6";
         kep.style.borderWidth = "0px";
     });
 }
+
+function ujrakezd() {
+    engedKepek();
+}   
+
+
 const felhasznalonevMezo = document.getElementById("felhasznalonev");
 let felhnev = felhasznalonevMezo ? felhasznalonevMezo.value : "";
 // Játek rész 
@@ -120,76 +145,84 @@ function jatek(playerChoice) {
 
 
 
-function bejelentkezes(){
-    let email = document.getElementById("email").value;
-    let felhNev = document.getElementById("felhasznalonev").value;
-    let hiba = document.getElementById("hiba");
-    hiba.innerHTML = "";
+function regisztracio() {
+    const emailInput = document.getElementById("email");
+    const nevInput = document.getElementById("felhasznalonev");
 
-    if(email == "" || felhNev == ""){
-        hiba.innerHTML = "Töltsd ki mindkét mezőt!";
+    const email = emailInput ? emailInput.value.trim() : "";
+    const nev = nevInput ? nevInput.value.trim() : "";
+
+    if (!nevEllenorzes(nev)) {
+        uzenetKiir("A név csak betűkből állhat, 8-20 karakter hosszú leeht!");
         return;
     }
-    let mentettNev = localStorage.getItem("felh_" + email);
-    if(mentettNev == null){
-        hiba.innerHTML = "Ezzel az e-mail címmel még nem regisztráltak.";
+
+    if (!emailEllenorzes(email)) {
+        uzenetKiir("Hibás e-mail cím formátum!");
         return;
     }
-    if(mentettNev != felhNev){
-        hiba.innerHTML = "Hibás felhasználónév ehhez az e-mail címhez.";
+
+    const nevFoglalt = felhasznalok.some(
+        (f) => f.nev.toLowerCase() === nev.toLowerCase()
+    );
+    if (nevFoglalt) {
+        uzenetKiir("Ez a felhasználónév már foglalt!");
         return;
     }
+
+    const emailFoglalt = felhasznalok.some(
+        (f) => f.email.toLowerCase() === email.toLowerCase()
+    );
+    if (emailFoglalt) {
+        uzenetKiir("Ez az e-mail cím már létezik");
+        return;
+    }
+
+    const ujFelhasznalo = {
+        nev: nev,
+        email: email,
+        nyeresSzam: 0
+    };
+
+    felhasznalok.push(ujFelhasznalo);
+    aktualisFelhasznalo = ujFelhasznalo;
     loggedin = true;
-    localStorage.setItem("loggedin", "igen");
-    window.open("index.html", "_self");
-}
-function regisztracio(){
-    let email = document.getElementById("email").value.trim();
-    let felhNev = document.getElementById("felhasznalonev").value.trim();
-    let hiba = document.getElementById("hiba");
-    hiba.innerHTML = "";
 
-    if(email == "" || felhNev == ""){
-        hiba.innerHTML = "Töltsd ki mindkét mezőt!";
-        return;
-    }
-    if(email.length < 7){
-        hiba.innerHTML = "Az e-mail cím túl rövid (legalább 7 karakter kell).";
-        return;
-    }
-    if(!email.includes("@")){
-        hiba.innerHTML = "Az e-mail címből hiányzik a @ jel.";
-        return;
-    }
-    if(!email.includes(".")){
-        hiba.innerHTML = "Az e-mail címből hiányzik a pont.";
-        return;
-    }
-    if(email.lastIndexOf(".") < email.indexOf("@")){
-        hiba.innerHTML = "Az e-mail címben a pontnak a @ jel után kell lennie.";
-        return;
-    }
-    if(felhNev.length < 8 || felhNev.length > 20){
-        hiba.innerHTML = "A felhasználónév 8 és 20 karakter között legyen.";
-        return;
-    }
-    if(localStorage.getItem("felh_" + email) != null){
-        console.log("letezik mar az email")
-        hiba.innerHTML = "Ezzel az e-mail címmel már regisztráltak.";
-        return;
-    }
-    
-
-    
-    
-    localStorage.setItem("felh_" + email, felhNev);
-    loggedin = true
-    console.log("sikeres regisztracio");
-    localStorage.setItem("loggedin", "igen")
-    window.open("index.html", "_self");
+    uzenetKiir(`Ügyes vagy!, ${ujFelhasznalo.nev}!`, false);
+    engedKepek();
 }
 
-function kijelentkezes(){
-    localStorage.removeItem("loggedin")
-    loggedin = false
+function bejelentkezes() {
+    const emailin = document.getElementById("email");
+    const nevin= document.getElementById("felhasznalonev");
+
+    const email = emailin ? emailInput.value.trim() : "";
+    const nev = nevin ? nevInput.value.trim() : "";
+
+    if (!nevEllenorzes(nev) || !emailEllenorzes(email)) {
+        uzenetKiir("Tölsd ki a mezőket");
+        return;
+    }
+
+    const talalat = felhasznalok.find(
+        (f) =>
+            f.nev.toLowerCase() === nev.toLowerCase() &&
+            f.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!talalat) {
+        uzenetKiir("Sikertelen belépés! jegyezd meg mert így nem leszünk jóba! :<");
+        return;
+    }
+
+    aktualisFelhasznalo = talalat;
+    loggedin = true;
+    uzenetKiir(`Sikeres belépés!, ${aktualisFelhasznalo.nev}!`, false);
+    engedKepek();
+}
+
+function kijelentkezes() {
+    loggedin = false;
+    aktualisFelhasznalo = null;
+    letiltKepek();
 }
