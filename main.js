@@ -73,8 +73,8 @@ function engedKepek() {
     } 
 
 document.querySelectorAll(".kepek img").forEach((kep) => {
-        kep.style.pointerEvents = loggedin ? "auto" : "none";
-        kep.style.opacity = loggedin ? "1" : "0.6";
+        kep.style.pointerEvents = "auto";
+    kep.style.opacity = "1";
         kep.style.borderWidth = "0px";
     });
 }
@@ -106,31 +106,31 @@ function jatek(playerChoice) {
     else {
         document.getElementById("olloImg").style.borderWidth = "2px";
     }
+
     let computerChoice = valasztasok[random];
-    document.getElementById("eredmenykep").src = `img/${computerChoice}.png`
-    
+    document.getElementById("eredmenykep").src = `img/${computerChoice}.png`;
+
     if ((playerChoice == "ko" && computerChoice == "papir") || (playerChoice == "papir" && computerChoice == "ollo") || (playerChoice == "ollo" && computerChoice == "ko")) {
         computerPoint++;
         if (computerPoint >= 10) {
             document.getElementById("vegeredmeny").innerHTML = `Sajnos elbuktál, ${felhnev}! A gép nyert.`;
             letiltKepek();
-}   
-    }
+        }
         document.getElementById("eredmenyKiir").innerHTML = "A gép nyert. haha";
         document.getElementById("gepPontja").innerHTML = computerPoint;
     }
     else if ((playerChoice == "ko" && computerChoice == "ollo") || (playerChoice == "papir" && computerChoice == "ko") || (playerChoice == "ollo" && computerChoice == "papir")) {
         userPoint++;
-        osszPont++; 
-       if (userPoint >= 10) {
+        osszPont++;
+        if (userPoint >= 10) {
             document.getElementById("vegeredmeny").innerHTML = `${felhnev} sikeresen legyőzted a gépet!`;
             letiltKepek();
-}
-        document.getElementById("eredmenyKiir").innerHTML = `${felhnev} nyertél`
+        }
+        document.getElementById("eredmenyKiir").innerHTML = `${felhnev} nyertél`;
         document.getElementById("tePontod").innerHTML = userPoint;
     }
     else {
-        document.getElementById("eredmenyKiir").innerHTML = "Döntetlen...."
+        document.getElementById("eredmenyKiir").innerHTML = "Döntetlen....";
     }
 }
 
