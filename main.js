@@ -5,6 +5,9 @@ let gameOver = false;
 let loggedin = localStorage.getItem("loggedin") == "igen";
 
 
+
+
+
 //kepek tiltása
 function letiltKepek() {
     gameOver = true;
@@ -29,17 +32,21 @@ function engedKepek() {
         kep.style.borderWidth = "0px";
     });
 }
+let felhnev = document.getElementById("felhasznalonev").value;
 // Játek rész 
 function jatek(playerChoice) {
+
     if (loggedin == false){
         gameOver = true;
     document.querySelectorAll(".kepek img").forEach(kep => {
         kep.style.pointerEvents = "none";
         kep.style.opacity = "1";
     }); 
+    
         window.open("reg.html", "_self");
         return;
     }
+
     if (gameOver) return;
     let valasztasok = ["ko", "papir", "ollo"];
     let random = Math.floor(Math.random() * 3);
@@ -58,7 +65,7 @@ function jatek(playerChoice) {
     }
     let computerChoice = valasztasok[random];
     document.getElementById("eredmenykep").src = `img/${computerChoice}.png`
-
+    
     if ((playerChoice == "ko" && computerChoice == "papir") || (playerChoice == "papir" && computerChoice == "ollo") || (playerChoice == "ollo" && computerChoice == "ko")) {
         computerPoint++;
         if(computerPoint >= 10){
@@ -72,10 +79,10 @@ function jatek(playerChoice) {
         userPoint++;
         osszPont++; 
         if(userPoint >= 10){
-            document.getElementById("vegeredmeny").innerHTML = `${felhNev} sikeresen legyőzted a gépet`
+            document.getElementById("vegeredmeny").innerHTML = `${felhnev} sikeresen legyőzted a gépet`
             letiltKepek();
         }
-        document.getElementById("eredmenyKiir").innerHTML = `${felhNev} nyertél`
+        document.getElementById("eredmenyKiir").innerHTML = `${felhnev} nyertél`
         document.getElementById("tePontod").innerHTML = userPoint;
     }
     else {
@@ -104,16 +111,15 @@ function bejelentkezes(){
         hiba.innerHTML = "Hibás felhasználónév ehhez az e-mail címhez.";
         return;
     }
+    if(pupakok)
 
     loggedin = true;
     localStorage.setItem("loggedin", "igen");
     window.open("index.html", "_self");
 }
-
+let pupakok = [];
 function regisztracio(){
-    let email = document.getElementById("email").value;
-    let felhNev = document.getElementById("felhasznalonev").value;
-    let hiba = document.getElementById("hiba");
+   
     hiba.innerHTML = "";
     const abc = ["a","á","b","c","d",
                 "e","é","f","g","h",
@@ -167,27 +173,27 @@ function regisztracio(){
         console.log("jo a fehnev hosz")
     }
     // hibák kiírása a p tagbe, mindig a konkrét hibát
-    if(!eamilhosz){
+    if(eamilhosz){
         console.log("tul rovid az email")
         hiba.innerHTML = "Az e-mail cím túl rövid (legalább 7 karakter kell).";
         return;
     }
-    if(!vankukac){
+    if(vankukac){
         console.log("nincs kukac")
         hiba.innerHTML = "Az e-mail címből hiányzik a @ jel.";
         return;
     }
-    if(!vanpont){
+    if(vanpont){
         console.log("nincs pont")
         hiba.innerHTML = "Az e-mail címből hiányzik a pont.";
         return;
     }
-    if(!joemailsorrend){
+    if(joemailsorrend){
         console.log(". elobb van mint @")
         hiba.innerHTML = "Az e-mail címben a pontnak a @ jel után kell lennie.";
         return;
     }
-    if(!felhnevhossz){
+    if(felhnevhossz){
         console.log("nem jo a hosz")
         hiba.innerHTML = "A felhasználónév 8 és 20 karakter között legyen.";
         return;
